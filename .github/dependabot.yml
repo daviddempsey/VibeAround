@@ -27,10 +27,6 @@ updates:
       patterns:
       - '*'
 - package-ecosystem: npm
-  directories:
-  - /src
-  - /src/desktop-ui
-  - /src/desktop
   schedule:
     interval: weekly
     day: monday
@@ -52,6 +48,7 @@ updates:
       applies-to: security-updates
       patterns:
       - '*'
+  directory: /src/desktop-ui
 - package-ecosystem: github-actions
   directory: /
   schedule:
@@ -75,3 +72,51 @@ updates:
       applies-to: security-updates
       patterns:
       - '*'
+- package-ecosystem: bun
+  schedule:
+    interval: weekly
+    day: monday
+    time: '02:10'
+    timezone: Etc/UTC
+  open-pull-requests-limit: 1
+  groups:
+    bun-patches:
+      patterns:
+      - '*'
+      update-types:
+      - patch
+    bun-minor:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+    bun-security:
+      applies-to: security-updates
+      patterns:
+      - '*'
+  directories:
+  - /src
+  - /src/shared/client-ts
+- package-ecosystem: gitsubmodule
+  schedule:
+    interval: weekly
+    day: monday
+    time: '02:50'
+    timezone: Etc/UTC
+  open-pull-requests-limit: 1
+  groups:
+    gitsubmodule-patches:
+      patterns:
+      - '*'
+      update-types:
+      - patch
+    gitsubmodule-minor:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+    gitsubmodule-security:
+      applies-to: security-updates
+      patterns:
+      - '*'
+  directory: /
